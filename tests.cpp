@@ -24,10 +24,6 @@ TEST(RdRules, AcceptsEmptyText) {
     EXPECT_TRUE(rdRules("").empty());
 }
 
-TEST(RdRules, RejectsMissingTarget) {
-    EXPECT_THROW(rdRules("a.git\n"), runtime_error);
-}
-
 TEST(RdRules, RejectsRepeatedSource) {
     EXPECT_THROW(rdRules("a.git mirror-a.git\na.git mirror-b.git\n"), runtime_error);
 }

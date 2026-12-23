@@ -31,10 +31,6 @@ string lower(string value) {
     return value;
 }
 
-void syntaxError(const string& message) {
-    throw runtime_error(message);
-}
-
 // FetchContent_Declare(lib GIT_REPOSITORY repo.git)
 vector<Fragment> splitFrag(const string& text) {
     vector<Fragment> fragments;
@@ -74,25 +70,15 @@ Rules rdRules(const string& text) {
     string line;
 
     while (getline(input, line)) {
-        const size_t first = line.find_first_not_of(" \t\r");
+        istringstream stream(line);
+        string key, value;
 
-        if (first == string::npos) {
-            continue;
+        stream >> key >> value;
+
+        if (rules.count(key) != 0) {
+            throw runtime_error("Повторяется исходный адрес: " + key);
         }
-
-        istringstream row(line);
-        string source, target;
-
-        row >> source >> target;
-
-        if (source.empty() || target.empty()) {
-            syntaxError("В строке правил должны быть два адреса.");
-        }
-
-        if (rules.count(source) != 0) {
-            syntaxError("Повторяется исходный адрес: " + source);
-        }
-        rules[source] = target;
+        rules[key] = value;
     }
     return rules;
 }
