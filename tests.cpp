@@ -32,13 +32,9 @@ TEST(RdRules, RejectsRepeatedSource) {
     EXPECT_THROW(rdRules("a.git mirror-a.git\na.git mirror-b.git\n"), runtime_error);
 }
 
-TEST(Rewrite, ReplacesAddressAndReturnsStatistics) {
-    const RewriteResult result = rewrite(declaration(original), rules);
-    EXPECT_EQ(result.text, declaration(mirror));
-    EXPECT_EQ(result.found, 1u);
-    EXPECT_EQ(result.replaced, 1u);
-    EXPECT_EQ(result.already_allowed, 0u);
-    EXPECT_TRUE(result.warnings.empty());
+TEST(Rewrite, ReplacesAddress) {
+    const string result = rewrite(declaration(original), rules);
+    EXPECT_EQ(result, declaration(mirror));
 }
 
 TEST(Rewrite, PreservesMultilineFormattingAndTag) {
@@ -46,45 +42,29 @@ TEST(Rewrite, PreservesMultilineFormattingAndTag) {
         + original + "\n    GIT_TAG main\n)\n";
     const string expected = "FetchContent_Declare(\n    lib\n    GIT_REPOSITORY "
         + mirror + "\n    GIT_TAG main\n)\n";
-    EXPECT_EQ(rewrite(input, rules).text, expected);
+    EXPECT_EQ(rewrite(input, rules), expected);
 }
 
 TEST(Rewrite, ReplacesTwoRepositories) {
     const string fmt = "https://github.com/fmtlib/fmt.git";
     const string fmtMirror = "https://gitlab.mai.ru/mirrors/fmt.git";
     const Rules twoRules = {{original, mirror}, {fmt, fmtMirror}};
-
-    const RewriteResult result = rewrite(declaration(original) + declaration(fmt), twoRules);
-
-    EXPECT_EQ(result.text, declaration(mirror) + declaration(fmtMirror));
-    EXPECT_EQ(result.found, 2u);
-    EXPECT_EQ(result.replaced, 2u);
+    const string input = declaration(original) + declaration(fmt);
+    const string expected = declaration(mirror) + declaration(fmtMirror);
+    EXPECT_EQ(rewrite(input, twoRules), expected);
 }
 
-TEST(Rewrite, RecognizesAlreadyAllowedAddress) {
-    const RewriteResult result = rewrite(declaration(mirror), rules);
-    EXPECT_EQ(result.text, declaration(mirror));
-    EXPECT_EQ(result.found, 1u);
-    EXPECT_EQ(result.replaced, 0u);
-    EXPECT_EQ(result.already_allowed, 1u);
-    EXPECT_TRUE(result.warnings.empty());
+TEST(Rewrite, KeepsAllowedAddress) {
+    const string input = declaration(mirror);
+    EXPECT_EQ(rewrite(input, rules), input);
 }
 
-TEST(Rewrite, PreservesUnknownAddressAndReturnsWarning) {
-    const string unknown = "https://github.com/nlohmann/json.git";
-    const RewriteResult result = rewrite(declaration(unknown), rules);
-    EXPECT_EQ(result.text, declaration(unknown));
-    EXPECT_EQ(result.found, 1u);
-    EXPECT_EQ(result.replaced, 0u);
-    EXPECT_EQ(result.already_allowed, 0u);
-    ASSERT_EQ(result.warnings.size(), 1u);
-    EXPECT_EQ(result.warnings.front(), "Нет разрешённой замены для " + unknown);
+TEST(Rewrite, KeepsUnknownAddress) {
+    const string input = declaration("https://github.com/nlohmann/json.git");
+    EXPECT_EQ(rewrite(input, rules), input);
 }
 
-TEST(Rewrite, IgnoresRepositoryTextInOtherCommands) {
+TEST(Rewrite, IgnoresOtherCommands) {
     const string input = "set(REPO " + original + ")\nmessage(GIT_REPOSITORY " + original + ")\n";
-    const RewriteResult result = rewrite(input, rules);
-    EXPECT_EQ(result.text, input);
-    EXPECT_EQ(result.found, 0u);
-    EXPECT_TRUE(result.warnings.empty());
+    EXPECT_EQ(rewrite(input, rules), input);
 }
