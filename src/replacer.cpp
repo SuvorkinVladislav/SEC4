@@ -95,9 +95,8 @@ Rules rdRules(const string& text) {
     return rules;
 }
 
-RewriteResult rewrite(const string& text, const Rules& rules) {
-    RewriteResult result;
-    result.text = text;
+string rewrite(const string& text, const Rules& rules) {
+    string result = text;
 
     const vector<Fragment> fragments = splitFrag(text);
     vector<size_t> changes;
@@ -131,8 +130,6 @@ RewriteResult rewrite(const string& text, const Rules& rules) {
 
                 string address = text.substr(repository.begin, repository.length);
 
-                result.found++;
-
                 bool allowed = false;
 
                 for (const auto& rule: rules) {
@@ -142,13 +139,8 @@ RewriteResult rewrite(const string& text, const Rules& rules) {
                     }
                 }
 
-                if (allowed) {
-                    result.already_allowed++;
-                } else if (rules.count(address) != 0) {
+                if (!allowed && rules.count(address) != 0) {
                     changes.push_back(a);
-                    result.replaced++;
-                } else {
-                    result.warnings.push_back("Нет разрешённой замены для " + address);
                 }
             }
         }
@@ -158,11 +150,11 @@ RewriteResult rewrite(const string& text, const Rules& rules) {
 
     for (size_t n = changes.size(); n > 0; n--) {
         size_t index = changes[n - 1];
-        const Fragment &fragment = fragments[index];
+        const Fragment& fragment = fragments[index];
 
         string address = text.substr(fragment.begin, fragment.length);
 
-        result.text.replace(fragment.begin, fragment.length, rules.at(address));
+        result.replace(fragment.begin, fragment.length, rules.at(address));
     }
 
     return result;

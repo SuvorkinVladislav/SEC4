@@ -62,26 +62,12 @@ int main(int argc, char *argv[]) {
         const Rules rules = rdRules(rulesText);
 
         const string inputText = readFile(inputPath);
-        const RewriteResult result = rewrite(inputText, rules);
+        const string result = rewrite(inputText, rules);
 
-        writeFile(outputPath, result.text);
-
-        cout << "Найдено Git-репозиториев: " << result.found << '\n'
-             << "Выполнено замен: " << result.replaced << '\n'
-             << "Уже допустимы: " << result.already_allowed << '\n'
-             << "Предупреждений: " << result.warnings.size() << '\n';
-
-        for (const auto& warning : result.warnings) {
-            cerr << warning << '\n';
-        }
-
-        if (!result.warnings.empty()) {
-            return 2;
-        }
+        writeFile(outputPath, result);
 
         return 0;
 
-        return 0;
     } catch (const exception& error) {
         cerr << "Ошибка: " << error.what() << endl;
         return 1;
