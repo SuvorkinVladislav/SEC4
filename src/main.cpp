@@ -2,7 +2,6 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <sstream>
 #include <stdexcept>
 #include <exception>
 
@@ -45,7 +44,7 @@ void writeFile(const fs::path& path, const string& text) {
 }
 
 void usage() {
-    std::cout << "Использование: cmake_repo_replacer <входной_файл> <файл_правил> <выходной_файл>" << endl;
+    std::cout << "Использование: Kursovaya <входной_файл> <файл_правил> <выходной_файл>" << endl;
 }
 
 int main(int argc, char *argv[]) {

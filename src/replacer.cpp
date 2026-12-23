@@ -1,6 +1,8 @@
 #include "replacer.hpp"
 #include <sstream>
 #include <stdexcept>
+#include <vector>
+#include <cstddef>
 
 using namespace std;
 
@@ -138,7 +140,6 @@ string rewrite(const string& text, const Rules& rules) {
                         break;
                     }
                 }
-
                 if (!allowed && rules.count(address) != 0) {
                     changes.push_back(a);
                 }
