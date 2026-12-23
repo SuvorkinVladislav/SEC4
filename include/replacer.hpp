@@ -18,4 +18,4 @@ struct RewriteResult {
 
 Rules rdRules(const string &text);
 
-RewriteResult rewrite(const string &text, const Rules &rules);
+RewriteResult rewrite(const string& text, const Rules &rules);

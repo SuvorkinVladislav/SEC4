@@ -54,21 +54,16 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     try {
-        // Создаём переменную, которая хранит путь к обрабатываемому файлу.
-        // fs::path — тип для хранения пути;
         const fs::path inputPath = argv[1];
         const fs::path rulesPath = argv[2];
         const fs::path outputPath = argv[3];
 
-        // Читаем правила и преобразуем их в таблицу замен.
         const string rulesText = readFile(rulesPath);
         const Rules rules = rdRules(rulesText);
 
-        // Читаем исходный CMake-файл и обрабатываем его текст.
         const string inputText = readFile(inputPath);
         const RewriteResult result = rewrite(inputText, rules);
 
-        // Сохраняем обработанный текст в выходной файл.
         writeFile(outputPath, result.text);
 
         cout << "Найдено Git-репозиториев: " << result.found << '\n'
@@ -88,8 +83,6 @@ int main(int argc, char *argv[]) {
 
         return 0;
     } catch (const exception& error) {
-        // what() — метод исключения, который предоставляет его текстовое описание.
-        // cerr — стандартный поток для сообщений об ошибках.
         cerr << "Ошибка: " << error.what() << endl;
         return 1;
     }
