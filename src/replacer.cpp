@@ -104,7 +104,7 @@ string rewrite(const string& text, const Rules& rules) {
         end++;
 
         if (command == "fetchcontent_declare") {
-            for (size_t a = i + 3; a < end - 1; a++) {
+            for (size_t a = i; a < end - 1; a++) {
                 Fragment parameter = fragments[a];
 
                 string name = text.substr(parameter.begin, parameter.length);
