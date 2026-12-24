@@ -91,7 +91,7 @@ string rewrite(const string& text, const Rules& rules) {
     size_t i = 0;
 
     while (i < fragments.size()) {
-        const Fragment& first = fragments[i];
+        Fragment first = fragments[i];
 
         string command = lower(text.substr(first.begin, first.length));
 
@@ -105,7 +105,7 @@ string rewrite(const string& text, const Rules& rules) {
 
         if (command == "fetchcontent_declare") {
             for (size_t a = i + 3; a < end - 1; a++) {
-                const Fragment& parameter = fragments[a];
+                Fragment parameter = fragments[a];
 
                 string name = text.substr(parameter.begin, parameter.length);
 
@@ -114,7 +114,7 @@ string rewrite(const string& text, const Rules& rules) {
                 }
 
                 a++;
-                const Fragment& repository = fragments[a];
+                Fragment repository = fragments[a];
 
                 string address = text.substr(repository.begin, repository.length);
 
@@ -137,7 +137,7 @@ string rewrite(const string& text, const Rules& rules) {
 
     for (size_t n = changes.size(); n > 0; n--) {
         size_t index = changes[n - 1];
-        const Fragment& fragment = fragments[index];
+        Fragment fragment = fragments[index];
 
         string address = text.substr(fragment.begin, fragment.length);
 
