@@ -88,14 +88,14 @@ string rewrite(const string& text, const Rules& rules) {
 
     const vector<Fragment> fragments = splitFrag(text);
     vector<size_t> changes;
-    size_t x = 0;
+    size_t i = 0;
 
-    while (x < fragments.size()) {
-        const Fragment& first = fragments[x];
+    while (i < fragments.size()) {
+        const Fragment& first = fragments[i];
 
         string command = lower(text.substr(first.begin, first.length));
 
-        size_t end = x + 2;
+        size_t end = i + 2;
 
         while (end < fragments.size() && fragments[end].type != FragmentType::Close) {
             end++;
@@ -104,7 +104,7 @@ string rewrite(const string& text, const Rules& rules) {
         end++;
 
         if (command == "fetchcontent_declare") {
-            for (size_t a = x + 3; a < end - 1; a++) {
+            for (size_t a = i + 3; a < end - 1; a++) {
                 const Fragment& parameter = fragments[a];
 
                 string name = text.substr(parameter.begin, parameter.length);
@@ -132,7 +132,7 @@ string rewrite(const string& text, const Rules& rules) {
             }
         }
 
-        x = end;
+        i = end;
     }
 
     for (size_t n = changes.size(); n > 0; n--) {
