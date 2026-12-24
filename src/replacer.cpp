@@ -95,7 +95,7 @@ string rewrite(const string& text, const Rules& rules) {
 
         string command = lower(text.substr(first.begin, first.length));
 
-        size_t end = i + 2;
+        size_t end = i;
 
         while (end < fragments.size() && fragments[end].type != FragmentType::Close) {
             end++;
