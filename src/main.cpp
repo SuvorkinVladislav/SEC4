@@ -22,9 +22,6 @@ string readFile(const fs::path& path) {
         text += symbol;
     }
 
-    if (input.bad()) {
-        throw runtime_error("Ошибка чтения файла: " + path.string());
-    }
     return text;
 }
 
