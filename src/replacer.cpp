@@ -91,9 +91,7 @@ string rewrite(const string& text, const Rules& rules) {
     size_t i = 0;
 
     while (i < fragments.size()) {
-        Fragment first = fragments[i];
-
-        string command = lower(text.substr(first.begin, first.length));
+        string command = lower(text.substr(fragments[i].begin, fragments[i].length));
 
         size_t end = i;
 
@@ -105,18 +103,15 @@ string rewrite(const string& text, const Rules& rules) {
 
         if (command == "fetchcontent_declare") {
             for (size_t a = i; a < end - 1; a++) {
-                Fragment parameter = fragments[a];
-
-                string name = text.substr(parameter.begin, parameter.length);
+                string name = text.substr(fragments[a].begin, fragments[a].length);
 
                 if (name != "GIT_REPOSITORY") {
                     continue;
                 }
 
                 a++;
-                Fragment repository = fragments[a];
 
-                string address = text.substr(repository.begin, repository.length);
+                string address = text.substr(fragments[a].begin, fragments[a].length);
 
                 bool allowed = false;
 
@@ -137,11 +132,10 @@ string rewrite(const string& text, const Rules& rules) {
 
     for (size_t n = changes.size(); n > 0; n--) {
         size_t index = changes[n - 1];
-        Fragment fragment = fragments[index];
 
-        string address = text.substr(fragment.begin, fragment.length);
+        string address = text.substr(fragments[index].begin, fragments[index].length);
 
-        result.replace(fragment.begin, fragment.length, rules.at(address));
+        result.replace(fragments[index].begin, fragments[index].length, rules.at(address));
     }
 
     return result;
